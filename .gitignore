@@ -1,0 +1,47 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+htmlcov/
+.coverage
+*.log
+
+# Environment
+.env
+!.env.example
+
+# Data (large files)
+data/faiss_index/
+data/audio/
+data/recipes_large.json
+*.faiss
+
+# Models cache
+.cache/
+models/
+
+# Flutter
+mobile/.dart_tool/
+mobile/.flutter-plugins
+mobile/.flutter-plugins-dependencies
+mobile/build/
+mobile/.pub-cache/
+mobile/android/local.properties
+mobile/ios/Pods/
+mobile/.packages
+
+# IDEs
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db

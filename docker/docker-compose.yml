@@ -1,0 +1,51 @@
+# PantryChef - Docker Compose
+# Usage:
+#   docker-compose up           # CPU mode (mock vision, mock LLM)
+#   VISION_MODEL=blip2 docker-compose up  # With BLIP-2
+#   GPU=true docker-compose up   # With GPU support
+
+version: '3.9'
+
+services:
+  pantrychef-api:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: pantrychef-api
+    ports:
+      - "8000:8000"
+    environment:
+      - VISION_MODEL=${VISION_MODEL:-mock}
+      - LLM_BACKEND=${LLM_BACKEND:-mock}
+      - DEVICE=${DEVICE:-cpu}
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
+    volumes:
+      - pantrychef-data:/app/data
+      - pantrychef-cache:/root/.cache/huggingface
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+    restart: unless-stopped
+
+  # Optional: Gradio demo interface
+  pantrychef-demo:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: pantrychef-demo
+    ports:
+      - "7860:7860"
+    environment:
+      - API_URL=http://pantrychef-api:8000/api/v1
+    command: python gradio_demo.py
+    depends_on:
+      pantrychef-api:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  pantrychef-data:
+  pantrychef-cache:

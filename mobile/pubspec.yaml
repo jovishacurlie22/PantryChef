@@ -1,0 +1,74 @@
+name: pantrychef
+description: PantryChef - Multimodal AI for Zero-Waste Cooking
+version: 1.0.0+1
+publish_to: none
+
+environment:
+  sdk: ">=3.0.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # HTTP
+  http: ^1.2.0
+  dio: ^5.7.0
+
+  # Image
+  image_picker: ^1.1.2
+  cached_network_image: ^3.4.0
+
+  # Audio
+  just_audio: ^0.9.40
+  audioplayers: ^6.0.0
+
+  # State Management
+  provider: ^6.1.2
+  flutter_riverpod: ^2.5.1
+
+  # UI
+  flutter_svg: ^2.0.10
+  lottie: ^3.1.2
+  shimmer: ^3.0.0
+  percent_indicator: ^4.2.3
+  flutter_staggered_animations: ^1.1.1
+  animations: ^2.0.11
+
+  # Storage
+  shared_preferences: ^2.3.3
+  flutter_secure_storage: ^9.2.2
+
+  # Utils
+  path_provider: ^2.1.4
+  permission_handler: ^11.3.1
+  connectivity_plus: ^6.0.5
+  intl: ^0.19.0
+  uuid: ^4.5.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+  build_runner: ^2.4.12
+
+flutter:
+  uses-material-design: true
+
+  assets:
+    - assets/images/
+    - assets/icons/
+    - assets/animations/
+
+  fonts:
+    - family: Clash Display
+      fonts:
+        - asset: assets/fonts/ClashDisplay-Regular.ttf
+        - asset: assets/fonts/ClashDisplay-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/ClashDisplay-Bold.ttf
+          weight: 700
+    - family: DM Sans
+      fonts:
+        - asset: assets/fonts/DMSans-Regular.ttf
+        - asset: assets/fonts/DMSans-Medium.ttf
+          weight: 500
